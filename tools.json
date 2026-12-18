@@ -1,10 +1,12 @@
 {
   "registryName": "io.github.KuudoAI/amazon-vendor-central-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "featureUrl": "https://www.kuudo.com/features/amazon-vendor-central-mcp/",
+  "managedEndpoint": "https://sp.kuudo.com/mcp",
+  "managedSetup": "https://www.kuudo.com/docs/managed-mcp/vendor-central/",
   "connectUrl": "https://<your-host>/mcp",
-  "operationCount": 40,
-  "toolCount": 40,
+  "operationCount": 42,
+  "toolCount": 42,
   "toolSurfaceNote": "This catalog lists the Vendor-prefixed Selling Partner API resources. Vendor Retail Analytics, Data Kiosk, and A+ Content reach vendor data through shared Selling Partner resources your deployment also exposes. The production server's built-in setup and status tools are not listed here.",
   "resources": [
     {
@@ -22,6 +24,10 @@
     {
       "name": "VendorDirectFulfillmentPaymentsV1",
       "count": 1
+    },
+    {
+      "name": "VendorDirectFulfillmentSandboxData",
+      "count": 2
     },
     {
       "name": "VendorDirectFulfillmentShipping20211228",
@@ -58,7 +64,7 @@
   ],
   "tools": [
     {
-      "name": "VendorDFI_submitInventoryUpdate",
+      "name": "dfi_submitInventoryUpdate",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits inventory updates for the specified warehouse for either a partial or full feed of inventory items.",
       "inputSchema": {
         "type": "object",
@@ -70,7 +76,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentOrders20211228_submitAcknowledgement",
+      "name": "vendor-direct-fulfillment-orders-2021-12-28_submitAcknowledgement",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits acknowledgements for one or more purchase orders.",
       "inputSchema": {
         "type": "object",
@@ -82,7 +88,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentOrders20211228_getOrders",
+      "name": "vendor-direct-fulfillment-orders-2021-12-28_getOrders",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of purchase orders created during the time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -94,7 +100,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentOrders20211228_getOrder",
+      "name": "vendor-direct-fulfillment-orders-2021-12-28_getOrder",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns purchase order information for the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -106,7 +112,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentOrdersV1_submitAcknowledgement",
+      "name": "dfo_submitAcknowledgement",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits acknowledgements for one or more purchase orders.",
       "inputSchema": {
         "type": "object",
@@ -118,7 +124,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentOrdersV1_getOrders",
+      "name": "dfo_getOrders",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of purchase orders created during the time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -130,7 +136,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentOrdersV1_getOrder",
+      "name": "dfo_getOrder",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns purchase order information for the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -142,7 +148,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentPaymentsV1_submitInvoice",
+      "name": "dfp_submitInvoice",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits one or more invoices for a vendor's direct fulfillment orders.",
       "inputSchema": {
         "type": "object",
@@ -154,7 +160,31 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_createContainerLabel",
+      "name": "vendor-direct-fulfillment-sandbox_generateOrderScenarios",
+      "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits a request to generate test order data for Vendor Direct Fulfillment API entities.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "access": "write",
+      "resource": "VendorDirectFulfillmentSandboxData",
+      "operations": 1
+    },
+    {
+      "name": "vendor-direct-fulfillment-sandbox_getOrderScenarios",
+      "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns the status of the transaction indicated by the specified transactionId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "access": "read",
+      "resource": "VendorDirectFulfillmentSandboxData",
+      "operations": 1
+    },
+    {
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_createContainerLabel",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Creates a container (pallet) label for the associated shipment package.",
       "inputSchema": {
         "type": "object",
@@ -166,7 +196,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_getCustomerInvoices",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_getCustomerInvoices",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of customer invoices created during a time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -178,7 +208,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_getCustomerInvoice",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_getCustomerInvoice",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a customer invoice based on the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -190,7 +220,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_getPackingSlips",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_getPackingSlips",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of packing slips for the purchase orders that match the criteria specified.",
       "inputSchema": {
         "type": "object",
@@ -202,7 +232,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_getPackingSlip",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_getPackingSlip",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a packing slip based on the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -214,7 +244,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_submitShipmentConfirmations",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_submitShipmentConfirmations",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits one or more shipment confirmations for vendor orders.",
       "inputSchema": {
         "type": "object",
@@ -226,7 +256,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_submitShipmentStatusUpdates",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_submitShipmentStatusUpdates",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. This operation is only to be used by Vendor-Own-Carrier (VOC) vendors.",
       "inputSchema": {
         "type": "object",
@@ -238,7 +268,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_getShippingLabels",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_getShippingLabels",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of shipping labels created during the time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -250,7 +280,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_submitShippingLabelRequest",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_submitShippingLabelRequest",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Creates a shipping label for a purchase order and returns a transactionId for reference.",
       "inputSchema": {
         "type": "object",
@@ -262,7 +292,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_getShippingLabel",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_getShippingLabel",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a shipping label for the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -274,7 +304,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShipping20211228_createShippingLabels",
+      "name": "vendor-direct-fulfillment-shipping-2021-12-28_createShippingLabels",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Creates shipping labels for a purchase order and returns the labels.",
       "inputSchema": {
         "type": "object",
@@ -286,7 +316,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_getCustomerInvoices",
+      "name": "dfs_getCustomerInvoices",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of customer invoices created during a time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -298,7 +328,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_getCustomerInvoice",
+      "name": "dfs_getCustomerInvoice",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a customer invoice based on the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -310,7 +340,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_getPackingSlips",
+      "name": "dfs_getPackingSlips",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of packing slips for the purchase orders that match the criteria specified.",
       "inputSchema": {
         "type": "object",
@@ -322,7 +352,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_getPackingSlip",
+      "name": "dfs_getPackingSlip",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a packing slip based on the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -334,7 +364,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_submitShipmentConfirmations",
+      "name": "dfs_submitShipmentConfirmations",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits one or more shipment confirmations for vendor orders.",
       "inputSchema": {
         "type": "object",
@@ -346,7 +376,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_submitShipmentStatusUpdates",
+      "name": "dfs_submitShipmentStatusUpdates",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. This API call is only to be used by Vendor-Own-Carrier (VOC) vendors.",
       "inputSchema": {
         "type": "object",
@@ -358,7 +388,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_getShippingLabels",
+      "name": "dfs_getShippingLabels",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of shipping labels created during the time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -370,7 +400,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_submitShippingLabelRequest",
+      "name": "dfs_submitShippingLabelRequest",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Creates a shipping label for a purchase order and returns a transactionId for reference.",
       "inputSchema": {
         "type": "object",
@@ -382,7 +412,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentShippingV1_getShippingLabel",
+      "name": "dfs_getShippingLabel",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a shipping label for the purchaseOrderNumber that you specify.",
       "inputSchema": {
         "type": "object",
@@ -394,7 +424,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentTransactions20211228_getTransactionStatus",
+      "name": "vendor-direct-fulfillment-transactions-2021-12-28_getTransactionStatus",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns the status of the transaction indicated by the specified transactionId.",
       "inputSchema": {
         "type": "object",
@@ -406,7 +436,7 @@
       "operations": 1
     },
     {
-      "name": "VendorDirectFulfillmentTransactionsV1_getTransactionStatus",
+      "name": "dft_getTransactionStatus",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns the status of the transaction indicated by the specified transactionId.",
       "inputSchema": {
         "type": "object",
@@ -418,7 +448,7 @@
       "operations": 1
     },
     {
-      "name": "VendorInvoicesV1_submitInvoices",
+      "name": "vinv_submitInvoices",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submit new invoices to Amazon.",
       "inputSchema": {
         "type": "object",
@@ -430,7 +460,7 @@
       "operations": 1
     },
     {
-      "name": "VendorOrdersV1_submitAcknowledgement",
+      "name": "vpo_submitAcknowledgement",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits acknowledgements for one or more purchase orders.",
       "inputSchema": {
         "type": "object",
@@ -442,7 +472,7 @@
       "operations": 1
     },
     {
-      "name": "VendorOrdersV1_getPurchaseOrders",
+      "name": "vpo_getPurchaseOrders",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a list of purchase orders created or changed during the time frame that you specify.",
       "inputSchema": {
         "type": "object",
@@ -454,7 +484,7 @@
       "operations": 1
     },
     {
-      "name": "VendorOrdersV1_getPurchaseOrder",
+      "name": "vpo_getPurchaseOrder",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns a purchase order based on the purchaseOrderNumber value that you specify.",
       "inputSchema": {
         "type": "object",
@@ -466,7 +496,7 @@
       "operations": 1
     },
     {
-      "name": "VendorOrdersV1_getPurchaseOrdersStatus",
+      "name": "vpo_getPurchaseOrdersStatus",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns purchase order statuses based on the filters that you specify.",
       "inputSchema": {
         "type": "object",
@@ -478,7 +508,7 @@
       "operations": 1
     },
     {
-      "name": "VendorShipmentsV1_SubmitShipmentConfirmations",
+      "name": "vshp_SubmitShipmentConfirmations",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits one or more shipment confirmations for vendor orders.",
       "inputSchema": {
         "type": "object",
@@ -490,7 +520,7 @@
       "operations": 1
     },
     {
-      "name": "VendorShipmentsV1_GetShipmentDetails",
+      "name": "vshp_GetShipmentDetails",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns the Details about Shipment, Carrier Details, status of the shipment, container details and other details related to shipment based on the filter parameters value that you specify.",
       "inputSchema": {
         "type": "object",
@@ -502,7 +532,7 @@
       "operations": 1
     },
     {
-      "name": "VendorShipmentsV1_SubmitShipments",
+      "name": "vshp_SubmitShipments",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Submits one or more shipment request for vendor Orders.",
       "inputSchema": {
         "type": "object",
@@ -514,7 +544,7 @@
       "operations": 1
     },
     {
-      "name": "VendorShipmentsV1_GetShipmentLabels",
+      "name": "vshp_GetShipmentLabels",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns small parcel shipment labels based on the filters that you specify.",
       "inputSchema": {
         "type": "object",
@@ -526,7 +556,7 @@
       "operations": 1
     },
     {
-      "name": "VendorTransactionStatusV1_getTransaction",
+      "name": "vts_getTransaction",
       "description": "Catalog entry. Runs in your Kuudo deployment, not here. Returns the status of the transaction that you specify.",
       "inputSchema": {
         "type": "object",
